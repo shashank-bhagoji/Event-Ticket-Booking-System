@@ -54,6 +54,27 @@ describe("Authentication and core API protection", () => {
         expect(response.body.message).toBe("Origin not allowed by CORS");
     });
 
+    it("allows deployed Vercel frontend by default when FRONTEND_URL is unset", async () => {
+        const prevUrl = process.env.FRONTEND_URL;
+        delete process.env.FRONTEND_URL;
+        mockQuery.mockResolvedValueOnce({ rows: [{ "?column?": 1 }] });
+
+        try {
+            const response = await request(app)
+                .get("/api/health")
+                .set("Origin", "https://event-ticket-booking-system-tawny.vercel.app");
+
+            expect(response.status).toBe(200);
+            expect(response.headers["access-control-allow-origin"]).toBe(
+                "https://event-ticket-booking-system-tawny.vercel.app"
+            );
+        } finally {
+            if (prevUrl !== undefined) {
+                process.env.FRONTEND_URL = prevUrl;
+            }
+        }
+    });
+
     it("supports normalized FRONTEND_URL, Vercel preview subdomains, and OPTIONS preflight", async () => {
         const prevUrl = process.env.FRONTEND_URL;
         process.env.FRONTEND_URL = "https://eventpass.vercel.app/login, http://localhost:5173/";
