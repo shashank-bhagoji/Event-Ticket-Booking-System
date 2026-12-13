@@ -117,6 +117,14 @@ describe("Authentication and core API protection", () => {
                 .set("Origin", "https://unrelated-app.vercel.app");
 
             expect(otherVercelRes.status).toBe(403);
+
+            const deploymentHashRes = await request(app)
+                .options("/api/auth/login")
+                .set("Origin", "https://event-ticket-booking-system-f3mxhiqvf.vercel.app")
+                .set("Access-Control-Request-Method", "POST")
+                .set("Access-Control-Request-Headers", "Content-Type");
+
+            expect(deploymentHashRes.status).toBe(204);
         } finally {
             if (prevUrl === undefined) {
                 delete process.env.FRONTEND_URL;

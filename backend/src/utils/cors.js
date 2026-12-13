@@ -19,20 +19,26 @@ export function normalizeOrigin(rawOrigin) {
     }
 }
 
-const DEFAULT_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
+const PROJECT_VERCEL_ORIGINS = [
     "https://event-ticket-booking-system.vercel.app",
     "https://event-ticket-booking-system-*.vercel.app",
+];
+
+const DEFAULT_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    ...PROJECT_VERCEL_ORIGINS,
 ].join(",");
 
 /**
  * Parses comma-separated FRONTEND_URL entries into normalized origin strings.
  */
 export function parseAllowedOrigins(rawEnv) {
-    return (rawEnv || DEFAULT_ALLOWED_ORIGINS)
+    const configured = (rawEnv || DEFAULT_ALLOWED_ORIGINS)
         .split(",")
         .map(normalizeOrigin)
         .filter(Boolean);
+
+    return Array.from(new Set([...configured, ...PROJECT_VERCEL_ORIGINS]));
 }
 
 /**
