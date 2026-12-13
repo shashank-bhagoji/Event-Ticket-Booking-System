@@ -38,6 +38,14 @@ app.use(cors({
 
 app.use(express.json({ limit: "100kb" }));
 
+app.get("/", (req, res) => {
+    res.json({
+        service: "EventPass API",
+        status: "running",
+        health: "/api/health",
+    });
+});
+
 app.get("/api/health", async (req, res) => {
     await pool.query("SELECT 1");
 

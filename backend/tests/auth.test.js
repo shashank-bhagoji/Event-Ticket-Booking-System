@@ -22,6 +22,17 @@ describe("Authentication and core API protection", () => {
         mockQuery.mockReset();
     });
 
+    it("returns API info on GET /", async () => {
+        const response = await request(app).get("/");
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual({
+            service: "EventPass API",
+            status: "running",
+            health: "/api/health",
+        });
+    });
+
     it("returns healthy status on GET /api/health", async () => {
         mockQuery.mockResolvedValueOnce({ rows: [{ "?column?": 1 }] });
 

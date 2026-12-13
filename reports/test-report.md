@@ -6,11 +6,11 @@
 **Scope:** Unit and API endpoint tests with `backend/src/config/database.js` mocked via Vitest.
 
 - **Test Files:** 3 passed (`tests/auth.test.js`, `tests/events.test.js`, `tests/bookings.test.js`)
-- **Tests:** 56 passed (0 failed)
-- **Duration:** 3.67s
+- **Tests:** 57 passed (0 failed)
+- **Duration:** 4.04s
 
 ### Backend Suites
-- `tests/auth.test.js` — 17 passed (health check, strict CORS allow/reject rules, Render/Vercel origin normalization, Vercel preview subdomains, `OPTIONS` preflight headers, wildcard helper edge cases, 404/malformed JSON handling, auth middleware, registration validation, duplicate email conflict, unexpected DB `500` error handling, login & JWT signing)
+- `tests/auth.test.js` — 18 passed (root status endpoint, health check, strict CORS allow/reject rules, Render/Vercel origin normalization, Vercel preview subdomains, `OPTIONS` preflight headers, wildcard helper edge cases, 404/malformed JSON handling, auth middleware, registration validation, duplicate email conflict, unexpected DB `500` error handling, login & JWT signing)
 - `tests/events.test.js` — 18 passed (admin role checks, event creation & duplicate `event_code` conflict on both `POST` and `PUT`, default upcoming listing & `status=upcoming|past|all` filtering, dynamic `Upcoming`/`Sold Out`/`Past Event` status & `X-Server-Time` header, search filters & `YYYY-MM-DD` expansion, read-only enforcement rejecting past-event `PUT`/`DELETE`/`add-seats` with `409`, PostgreSQL integer overflow `400`, active booking deletion safeguard)
 - `tests/bookings.test.js` — 21 passed (ticket count validation unit tests, concurrent last-seat booking serialization preventing overselling, sold-out & past-event booking rejection, seat decrement transaction, preservation of past/confirmed/cancelled bookings & historical pricing on `GET /api/bookings/me`, cancellation ownership/double-cancel/start-time checks & seat restoration)
 

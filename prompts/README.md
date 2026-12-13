@@ -22,7 +22,7 @@ The booking service uses PostgreSQL transactions and row locking to protect seat
 
 ## 5. Testing and maintainability
 
-The supplied test report records 56 passing backend tests and five passing frontend tests, with a successful frontend build. Reported backend statement, function, and line coverage is 100% and branch coverage is 92.02%. Backend tests mock the database, including the concurrency scenario; these results are not proof of live PostgreSQL concurrency or production scalability. The source separates routes, services, validation, middleware, CORS/API URL normalization helpers, and reusable frontend components. GitHub Actions and Render/Vercel deployment configuration are included.
+The supplied test report records 57 passing backend tests and five passing frontend tests, with a successful frontend build. Reported backend statement, function, and line coverage is 100% and branch coverage is 92.02%. Backend tests mock the database, including the concurrency scenario; these results are not proof of live PostgreSQL concurrency or production scalability. The source separates routes, services, validation, middleware, CORS/API URL normalization helpers, and reusable frontend components. GitHub Actions and Render/Vercel deployment configuration are included.
 
 ## 6. Submission and limitations
 

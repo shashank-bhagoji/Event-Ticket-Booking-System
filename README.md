@@ -151,7 +151,7 @@ npm run dev
 ### 5. Run Tests & Production Build
 
 ```powershell
-# Backend tests + coverage (56 tests across 3 files, 100% statements/lines/functions, 92.02% branches)
+# Backend tests + coverage (57 tests across 3 files, 100% statements/lines/functions, 92.02% branches)
 cd backend
 npm run test:coverage
 
@@ -208,7 +208,7 @@ See [reports/test-report.md](reports/test-report.md) for the full test and cover
 ### How AI Was Used
 - **Project Setup & Debugging:** Diagnosed broken Vite template configuration, moved `AuthContext.jsx` to `src/context/`, updated `index.html`, installed missing React/Tailwind/Router packages, fixed Neon `sslmode=verify-full` configuration, and fixed `datetime-local` date-range filtering.
 - **Past-Event Lifecycle & Hardening:** Implemented `status=upcoming|past|all` filtering, dynamic `Upcoming`/`Sold Out`/`Past Event` calculation, `X-Server-Time` frontend synchronization, backend read-only enforcement (`409` on past-event mutations), and Render/Vercel deployment configs.
-- **Testing & Documentation:** Followed Red-Green-Refactor TDD across `backend/tests/` (`56` tests including concurrent last-seat booking protection and Render/Vercel CORS checks) and `frontend/tests/` (`5` tests), generated `reports/test-report.md`, and documented architecture in `README.md`.
+- **Testing & Documentation:** Followed Red-Green-Refactor TDD across `backend/tests/` (`57` tests including concurrent last-seat booking protection and Render/Vercel CORS checks) and `frontend/tests/` (`5` tests), generated `reports/test-report.md`, and documented architecture in `README.md`.
 
 ### Reflection on AI Impact
 Using AI tools accelerated diagnosing configuration mismatches, identifying concurrency/timezone/CORS edge cases, and writing comprehensive TDD tests while keeping all PostgreSQL `FOR UPDATE` transactional integrity, authorization checks, and business rules verified against the kata specification. Exported session logs and summaries are stored in `prompts/` (`ai-session.jsonl`, `additional-prompts.txt`, `chatgpt-conversation.txt`, `README.md`), and both ChatGPT and Antigravity are credited via `Co-authored-by:` commit trailers.
