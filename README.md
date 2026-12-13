@@ -205,7 +205,7 @@ See [reports/test-report.md](reports/test-report.md) for the full test and cover
 
 ### AI Tools Used
 - **ChatGPT:** Used to bootstrap the initial repository setup and brainstorm the assessment architecture, review prompts, and checklist.
-- **Antigravity (Gemini):** Used to debug Vite/React configuration issues, harden backend/frontend deployment settings, implement past-event lifecycle management with Red-Green-Refactor TDD, expand test coverage, and prepare documentation.
+- **Gemini:** Used to debug Vite/React configuration issues, harden backend/frontend deployment settings, implement past-event lifecycle management with Red-Green-Refactor TDD, expand test coverage, and prepare documentation.
 
 ### How AI Was Used
 - **Project Setup & Debugging:** Diagnosed broken Vite template configuration, moved `AuthContext.jsx` to `src/context/`, updated `index.html`, installed missing React/Tailwind/Router packages, fixed Neon `sslmode=verify-full` configuration, and fixed `datetime-local` date-range filtering.
