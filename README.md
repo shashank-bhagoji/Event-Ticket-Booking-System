@@ -175,7 +175,7 @@ See [reports/test-report.md](reports/test-report.md) for the full test and cover
   - `NODE_ENV=production`
   - `DATABASE_URL` (PostgreSQL connection string, e.g. Neon with `?sslmode=verify-full`)
   - `JWT_SECRET` (strong random secret; startup blocks the placeholder value in production)
-  - `FRONTEND_URL` (`https://event-ticket-booking-system-tawny.vercel.app` — normalized automatically, supports comma-separated origins and automatically permits your project's `https://event-ticket-booking-system-tawny-*.vercel.app` preview URLs)
+  - `FRONTEND_URL` (`https://event-ticket-booking-system-tawny.vercel.app,https://event-ticket-booking-system-*.vercel.app` — optional on Render since these project origins are permitted by default)
 
 ### Frontend (Vercel / Netlify / Cloudflare Pages)
 - **Live Frontend URL:** `https://event-ticket-booking-system-tawny.vercel.app`

@@ -68,6 +68,17 @@ describe("Authentication and core API protection", () => {
             expect(response.headers["access-control-allow-origin"]).toBe(
                 "https://event-ticket-booking-system-tawny.vercel.app"
             );
+
+            const previewHashRes = await request(app)
+                .options("/api/auth/login")
+                .set("Origin", "https://event-ticket-booking-system-f3mxhiqvf.vercel.app")
+                .set("Access-Control-Request-Method", "POST")
+                .set("Access-Control-Request-Headers", "Content-Type");
+
+            expect(previewHashRes.status).toBe(204);
+            expect(previewHashRes.headers["access-control-allow-origin"]).toBe(
+                "https://event-ticket-booking-system-f3mxhiqvf.vercel.app"
+            );
         } finally {
             if (prevUrl !== undefined) {
                 process.env.FRONTEND_URL = prevUrl;

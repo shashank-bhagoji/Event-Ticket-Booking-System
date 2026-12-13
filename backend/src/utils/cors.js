@@ -19,8 +19,11 @@ export function normalizeOrigin(rawOrigin) {
     }
 }
 
-const DEFAULT_ALLOWED_ORIGINS =
-    "http://localhost:5173,https://event-ticket-booking-system-tawny.vercel.app";
+const DEFAULT_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "https://event-ticket-booking-system.vercel.app",
+    "https://event-ticket-booking-system-*.vercel.app",
+].join(",");
 
 /**
  * Parses comma-separated FRONTEND_URL entries into normalized origin strings.
