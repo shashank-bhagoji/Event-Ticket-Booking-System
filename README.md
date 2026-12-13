@@ -89,9 +89,37 @@ event-ticket-booking-system/
 
 ## Local Setup & Running
 
-### 1. Database Setup
+### 1. Install Dependencies
 
-The backend automatically applies `backend/database/schema.sql` (`CREATE TABLE IF NOT EXISTS`) on startup, or you can run it manually via Node or `psql`:
+```powershell
+cd backend
+npm install
+
+cd ../frontend
+npm install
+```
+
+### 2. Configure Environment Variables
+
+Create `backend/.env` from `backend/.env.example`:
+
+```env
+PORT=5000
+NODE_ENV=development
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DB_NAME?sslmode=verify-full
+JWT_SECRET=replace-with-a-strong-random-secret
+FRONTEND_URL=http://localhost:5173
+```
+
+Create `frontend/.env` from `frontend/.env.example`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### 3. Initialize Database Schema
+
+Once dependencies are installed and `DATABASE_URL` is configured in `backend/.env`, initialize the PostgreSQL tables (the backend also runs `ensureSchema()` automatically on startup):
 
 ```powershell
 # Using the built-in Node initializer (no psql required)
@@ -103,34 +131,6 @@ psql "$env:DATABASE_URL" -f backend/database/schema.sql
 ```
 
 *(To test admin features, promote a registered user in PostgreSQL: `UPDATE users SET role = 'ADMIN' WHERE email = 'your-email@example.com';`.)*
-
-### 2. Configure Environment Variables
-
-In `backend/.env` (see `backend/.env.example`):
-
-```env
-PORT=5000
-NODE_ENV=development
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DB_NAME?sslmode=verify-full
-JWT_SECRET=replace-with-a-strong-random-secret
-FRONTEND_URL=http://localhost:5173
-```
-
-In `frontend/.env` (see `frontend/.env.example`):
-
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-### 3. Install Dependencies
-
-```powershell
-cd backend
-npm install
-
-cd ../frontend
-npm install
-```
 
 ### 4. Run Backend & Frontend
 
@@ -151,11 +151,11 @@ npm run dev
 ### 5. Run Tests & Production Build
 
 ```powershell
-# Backend tests + coverage (54 tests across 3 files, 100% statements/lines/functions, 92.10% branches)
+# Backend tests + coverage (56 tests across 3 files, 100% statements/lines/functions, 92.02% branches)
 cd backend
 npm run test:coverage
 
-# Frontend unit tests (4 tests) & production build
+# Frontend unit tests (5 tests) & production build
 cd ../frontend
 npm test
 npm run build
@@ -174,13 +174,13 @@ See [reports/test-report.md](reports/test-report.md) for the full test and cover
   - `NODE_ENV=production`
   - `DATABASE_URL` (PostgreSQL connection string, e.g. Neon with `?sslmode=verify-full`)
   - `JWT_SECRET` (strong random secret; startup blocks the placeholder value in production)
-  - `FRONTEND_URL` (deployed frontend URL; comma-separated origins are supported)
+  - `FRONTEND_URL` (deployed Vercel URL, e.g. `https://your-app.vercel.app` — normalized automatically, supports comma-separated origins and automatically permits your project's `https://your-app-*.vercel.app` preview URLs)
 
 ### Frontend (Vercel / Netlify / Cloudflare Pages)
 - **Root Directory:** `frontend`
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
-- **Environment Variable:** `VITE_API_URL=https://<your-backend-domain>/api`
+- **Environment Variable:** `VITE_API_URL=https://<your-backend-domain>.onrender.com/api` *(if `/api` is omitted, the frontend automatically appends `/api`)*
 - **SPA Routing:** `frontend/vercel.json` and `frontend/public/_redirects` are included so client-side routes (`/login`, `/bookings`, `/admin`) work on page refresh.
 
 ## Screenshots
@@ -208,7 +208,7 @@ See [reports/test-report.md](reports/test-report.md) for the full test and cover
 ### How AI Was Used
 - **Project Setup & Debugging:** Diagnosed broken Vite template configuration, moved `AuthContext.jsx` to `src/context/`, updated `index.html`, installed missing React/Tailwind/Router packages, fixed Neon `sslmode=verify-full` configuration, and fixed `datetime-local` date-range filtering.
 - **Past-Event Lifecycle & Hardening:** Implemented `status=upcoming|past|all` filtering, dynamic `Upcoming`/`Sold Out`/`Past Event` calculation, `X-Server-Time` frontend synchronization, backend read-only enforcement (`409` on past-event mutations), and Render/Vercel deployment configs.
-- **Testing & Documentation:** Followed Red-Green-Refactor TDD across `backend/tests/` (`54` tests including concurrent last-seat booking protection) and `frontend/tests/` (`4` tests), generated `reports/test-report.md`, and documented architecture in `README.md`.
+- **Testing & Documentation:** Followed Red-Green-Refactor TDD across `backend/tests/` (`56` tests including concurrent last-seat booking protection and Render/Vercel CORS checks) and `frontend/tests/` (`5` tests), generated `reports/test-report.md`, and documented architecture in `README.md`.
 
 ### Reflection on AI Impact
-Using AI tools accelerated diagnosing configuration mismatches, identifying concurrency/timezone edge cases, and writing comprehensive TDD tests while keeping all PostgreSQL `FOR UPDATE` transactional integrity, authorization checks, and business rules verified against the kata specification. Unedited exported session transcripts (with credentials and local paths redacted) are preserved in `prompts/antigravity-session.jsonl` and `prompts/additional-prompts.txt`, and both ChatGPT and Antigravity are credited via `Co-authored-by:` commit trailers.
+Using AI tools accelerated diagnosing configuration mismatches, identifying concurrency/timezone/CORS edge cases, and writing comprehensive TDD tests while keeping all PostgreSQL `FOR UPDATE` transactional integrity, authorization checks, and business rules verified against the kata specification. Exported session logs and summaries are stored in `prompts/` (`ai-session.jsonl`, `additional-prompts.txt`, `chatgpt-conversation.txt`, `README.md`), and both ChatGPT and Antigravity are credited via `Co-authored-by:` commit trailers.

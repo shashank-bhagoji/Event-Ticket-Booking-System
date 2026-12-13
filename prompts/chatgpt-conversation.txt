@@ -1,0 +1,38 @@
+1. Project Planning
+
+Used ChatGPT to understand the assignment requirements and plan the application architecture using React, Node.js, Express and PostgreSQL.
+
+2. Database Design
+
+Explored database relationships between users, events and bookings. Discussed unique event codes, primary keys, foreign keys and database constraints.
+
+3. Authentication and Security
+
+Used AI assistance to understand JWT authentication, password hashing, protected API endpoints and role-based access for users and administrators.
+
+4. Booking Logic
+
+Discussed database transactions and row-level locking to prevent overbooking when multiple users book tickets simultaneously.
+
+Also explored booking cancellation, seat restoration and preservation of original ticket prices.
+
+5. Event Management
+
+Discussed how administrators can create, update and delete events, add seats and manage past events without losing historical booking records.
+
+6. Testing and Code Quality
+
+Explored important test scenarios, including invalid ticket quantities, unauthorized access, duplicate event codes, concurrent bookings and cancellation restrictions.
+
+Discussed separation of responsibilities, SOLID principles and maintainable code structure.
+
+7. Deployment
+
+Used ChatGPT for guidance on Neon PostgreSQL integration, environment variables, Render backend deployment, Vercel frontend deployment and GitHub Actions.
+
+8. Learning Outcomes
+
+Through AI-assisted development, I explored full-stack architecture, REST APIs, database transactions, authentication, concurrency handling and software testing.
+
+AI assistance supported implementation guidance, debugging and technical learning throughout the project.
+
