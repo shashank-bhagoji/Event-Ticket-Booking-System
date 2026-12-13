@@ -15,6 +15,7 @@ vi.mock("../src/config/database.js", () => ({
 }));
 
 import app from "../src/app.js";
+import { isOriginAllowed, normalizeOrigin } from "../src/utils/cors.js";
 
 describe("Authentication and core API protection", () => {
     beforeEach(() => {
@@ -40,6 +41,46 @@ describe("Authentication and core API protection", () => {
 
         expect(response.status).toBe(403);
         expect(response.body.message).toBe("Origin not allowed by CORS");
+    });
+
+    it("supports normalized FRONTEND_URL, Vercel preview subdomains, and OPTIONS preflight", async () => {
+        const prevUrl = process.env.FRONTEND_URL;
+        process.env.FRONTEND_URL = "https://eventpass.vercel.app/login, http://localhost:5173/";
+        mockQuery.mockResolvedValue({ rows: [{ "?column?": 1 }] });
+
+        try {
+            const prodRes = await request(app)
+                .get("/api/health")
+                .set("Origin", "https://eventpass.vercel.app");
+
+            expect(prodRes.status).toBe(200);
+            expect(prodRes.headers["access-control-allow-origin"]).toBe("https://eventpass.vercel.app");
+            expect(prodRes.headers["access-control-expose-headers"]).toContain("X-Server-Time");
+
+            const previewRes = await request(app)
+                .options("/api/events")
+                .set("Origin", "https://eventpass-git-main-shashank.vercel.app")
+                .set("Access-Control-Request-Method", "POST")
+                .set("Access-Control-Request-Headers", "Authorization, Content-Type");
+
+            expect(previewRes.status).toBe(204);
+            expect(previewRes.headers["access-control-allow-origin"]).toBe(
+                "https://eventpass-git-main-shashank.vercel.app"
+            );
+            expect(previewRes.headers["access-control-allow-headers"]).toContain("Authorization");
+
+            const otherVercelRes = await request(app)
+                .get("/api/health")
+                .set("Origin", "https://unrelated-app.vercel.app");
+
+            expect(otherVercelRes.status).toBe(403);
+        } finally {
+            if (prevUrl === undefined) {
+                delete process.env.FRONTEND_URL;
+            } else {
+                process.env.FRONTEND_URL = prevUrl;
+            }
+        }
     });
 
     it("returns 404 for unknown endpoints", async () => {
@@ -227,5 +268,13 @@ describe("Authentication and core API protection", () => {
         expect(response.status).toBe(500);
         expect(response.body.message).toBe("Internal server error");
         errorSpy.mockRestore();
+    });
+
+    it("handles CORS helper wildcard, empty, and malformed origins safely", () => {
+        expect(normalizeOrigin("")).toBe("");
+        expect(normalizeOrigin("https://*.vercel.app")).toBe("https://*.vercel.app");
+        expect(normalizeOrigin("http://[invalid")).toBe("http://[invalid");
+        expect(isOriginAllowed("https://app.vercel.app", ["", "https://*.vercel.app"])).toBe(true);
+        expect(isOriginAllowed("https://anything.com", ["*"])).toBe(true);
     });
 });

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/eventStatus.test.js"
+    "test": "node --test tests/eventStatus.test.js tests/apiUrl.test.js"
   },
   "engines": {
     "node": ">=20.0.0"
