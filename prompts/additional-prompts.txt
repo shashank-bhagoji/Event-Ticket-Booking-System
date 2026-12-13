@@ -1,0 +1,15 @@
+1. Check our project with the assignment PDF and tell me if we missed anything.
+
+2. What happens if two users try to book the last available seat at the same time? Test this case.
+
+3. Check if our code follows SOLID principles and suggest simple improvements.
+
+4. Find missing test cases. Write failing tests first, then fix the issues and test again.
+
+5. Can a normal user access admin APIs or cancel another user's booking? Check our backend security.
+
+6. Check if past events and old booking details are properly preserved in the database.
+
+7. Will our system work efficiently with thousands of users? Check database queries and suggest improvements.
+
+8. Run all tests and review the code, README and deployment. Tell me if anything needs improvement before submission.
