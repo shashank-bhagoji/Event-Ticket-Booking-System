@@ -166,6 +166,7 @@ See [reports/test-report.md](reports/test-report.md) for the full test and cover
 ## Deployment
 
 ### Backend (Render / Railway / Heroku / Fly.io)
+- **Live Backend URL:** `https://event-ticket-booking-system-7pcz.onrender.com` (Health check: `https://event-ticket-booking-system-7pcz.onrender.com/api/health`)
 - **Root Directory:** `backend`
 - **Build Command:** `npm install`
 - **Start Command:** `npm start`
@@ -180,7 +181,7 @@ See [reports/test-report.md](reports/test-report.md) for the full test and cover
 - **Root Directory:** `frontend`
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
-- **Environment Variable:** `VITE_API_URL=https://<your-backend-domain>.onrender.com/api` *(if `/api` is omitted, the frontend automatically appends `/api`)*
+- **Environment Variable:** `VITE_API_URL=https://event-ticket-booking-system-7pcz.onrender.com/api` *(if `/api` is omitted, the frontend automatically appends `/api`; production builds also default to this Render URL when unset)*
 - **SPA Routing:** `frontend/vercel.json` and `frontend/public/_redirects` are included so client-side routes (`/login`, `/bookings`, `/admin`) work on page refresh.
 
 ## Screenshots
